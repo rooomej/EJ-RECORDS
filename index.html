@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>EJ RECORDS ♡</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px;
+      background: #fff7ef;
+      color: #40352d;
+      font-family: Arial, sans-serif;
+    }
+    .frame {
+      max-width: 480px;
+      margin: auto;
+      padding: 9px;
+      border: 2px solid #f28c28;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 4px 18px #e9b88755;
+    }
+    .inner {
+      border: 1px solid #f5c28e;
+      padding: 20px 16px;
+      min-height: 85vh;
+    }
+    h1 {
+      margin: 5px 0;
+      color: #f28c28;
+      font-size: 30px;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: #a28d7b;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 22px 0;
+      font-size: 12px;
+    }
+    .stats b { color: #f28c28; }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 22px 0;
+    }
+    .menu button {
+      padding: 12px 3px;
+      border: 1px solid #f2b77c;
+      border-radius: 5px;
+      background: white;
+      color: #704c31;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .menu button.active {
+      background: #f28c28;
+      color: white;
+    }
+    h2 {
+      color: #e77d1b;
+      font-size: 16px;
+      border-bottom: 1px solid #f5d5b3;
+      padding-bottom: 9px;
+      margin-top: 28px;
+    }
+    .profile {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .profile-img {
+      width: 94px;
+      height: 110px;
+      border: 1px solid #f2c99f;
+      background: #fff4e8;
+      display: grid;
+      place-items: center;
+      color: #bd9167;
+      font-size: 11px;
+      text-align: center;
+    }
+    .search {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #efc69e;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .guestbook {
+      display: block;
+      width: 100%;
+      margin: 14px 0;
+      padding: 12px;
+      background: #f28c28;
+      border: 0;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+    }
+    .latest {
+      padding: 13px;
+      border: 1px solid #f5d5b3;
+      margin: 8px 0;
+      font-size: 12px;
+      color: #967b62;
+    }
+    footer {
+      margin-top: 35px;
+      text-align: center;
+      color: #a28d7b;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <div class="inner">
+      <h1>EJ RECORDS ♡</h1>
+      <div class="subtitle">BYUN EUIJOO ARCHIVE</div>
+
+      <div class="stats">
+        <span>TODAY <b id="today">0</b></span>
+        <span>TOTAL <b>0</b></span>
+      </div>
+
+      <p style="text-align:center;color:#a28d7b;font-size:12px;">
+        A collection of every moment of EUIJOO.
+      </p>
+
+      <nav class="menu">
+        <button class="active">HOME</button>
+        <button>DATE</button>
+        <button>PHOTO</button>
+        <button>FANCAM</button>
+        <button>INSTAGRAM</button>
+        <button>TIKTOK</button>
+        <button>WEVERSE POST</button>
+        <button>WEVERSE LIVE</button>
+        <button>YOUTUBE</button>
+      </nav>
+
+      <h2>PROFILE ૮(◉ ﻌ ◉ა)ɞ</h2>
+      <section class="profile">
+        <div class="profile-img">EUIJOO<br>PHOTO</div>
+        <div>
+          <b>BYUN EUIJOO</b><br>
+          변의주<br>
+          2002.09.07<br>
+          &TEAM
+        </div>
+      </section>
+
+      <h2>SEARCH</h2>
+      <input class="search" placeholder="날짜 · 제목 · 멤버 · 키워드">
+
+      <button class="guestbook">GUESTBOOK ♡</button>
+
+      <h2>LATEST RECORDS</h2>
+      <div class="latest">아직 등록된 기록이 없어요 ♡</div>
+      <div class="latest">의주의 새로운 순간을 기다리는 중!</div>
+
+      <footer>
+        EJ RECORDS ♡<br>
+        A collection of every moment of EUIJOO.<br>
+        UNOFFICIAL FAN ARCHIVE
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("today").textContent =
+      new Date().getDate();
+  </script>
+</body>
+</html>
