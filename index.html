@@ -219,6 +219,24 @@
       SUPABASE_ANON_KEY
     );
   </script>
+  <script>
+  async function testConnection() {
+    const status = document.createElement("p");
+    status.textContent = "Supabase 연결 확인 중...";
+    document.querySelector(".inner").appendChild(status);
+
+    const { data, error } = await supabaseClient
+      .from("archive_items")
+      .select("id")
+      .limit(1);
+
+    status.textContent = error
+      ? "연결 확인 실패: " + error.message
+      : "Supabase 연결 성공! 🧡";
+  }
+
+  testConnection();
+</script>
 </body>
 </html>
 
