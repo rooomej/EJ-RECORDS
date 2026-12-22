@@ -99,33 +99,71 @@
       color: white;
     }
 
-    h2 {
-      color: #e77d1b;
-      font-size: 16px;
-      border-bottom: 1px solid #f5d5b3;
-      padding-bottom: 9px;
-      margin-top: 28px;
-    }
+    .profile-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #222222;
+  font-size: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #f5d5b3;
+  padding-bottom: 9px;
+  margin-top: 28px;
+}
 
-    .profile {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      font-size: 13px;
-      line-height: 1.9;
-    }
+.profile-face {
+  color: #f28c28;
+  font-weight: normal;
+}
 
-    .profile-img {
-      width: 94px;
-      height: 110px;
-      border: 1px solid #f2c99f;
-      background: #fff4e8;
-      display: grid;
-      place-items: center;
-      color: #bd9167;
-      font-size: 11px;
-      text-align: center;
-    }
+.profile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.profile-img {
+  width: 43%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid #f2c99f;
+  background: #fff4e8;
+  display: grid;
+  place-items: center;
+  color: #bd9167;
+  font-size: 11px;
+  text-align: center;
+}
+
+.profile-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 5px;
+}
+
+.profile-info b {
+  color: #222222;
+  font-size: 15px;
+}
+
+.profile-info strong {
+  color: #222222;
+  font-size: 14px;
+}
+
+.profile-info span {
+  color: #888888;
+}
+
+.profile-info p {
+  color: #333333;
+  font-size: 11px;
+  margin: 8px 0 0;
+}
 
     .search {
       width: 100%;
@@ -191,18 +229,22 @@
   <button data-page="youtube">YOUTUBE</button>
       </nav>
 
-      <h2>PROFILE ૮(◉ ﻌ ◉ა)ɞ</h2>
+      <h2 class="profile-title">
+  <span>PROFILE</span>
+  <span class="profile-face">૮(◉ ﻌ ◉ა)ɞ</span>
+</h2>
 
-      <section class="profile">
-        <div class="profile-img">EUIJOO<br>PHOTO</div>
-        <div>
-          <b>BYUN EUIJOO</b><br>
-          변의주<br>
-          2002.09.07<br>
-          &TEAM
-        </div>
-      </section>
+<section class="profile">
+  <div class="profile-img">EUIJOO<br>PHOTO</div>
 
+  <div class="profile-info">
+    <b>BYUN EUIJOO</b>
+    <strong>변의주</strong>
+    <span>2002.09.07</span>
+    <span>&TEAM LEADER</span>
+    <p>오늘도 의주의 순간을 모으는 중</p>
+  </div>
+</section>
       <h2>SEARCH</h2>
       <input
         class="search"
