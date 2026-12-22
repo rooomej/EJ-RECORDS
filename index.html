@@ -352,10 +352,9 @@
       .limit(1);
 
     status.textContent = error
-      ? "연결 확인 실패: " + error.message
-      : "Supabase 연결 성공! 🧡";
-  }
-
+  ? "연결 확인 실패: " + error.message
+  : "";
+  
   testConnection();
   const today = new Date();
 document.getElementById("today").textContent =
