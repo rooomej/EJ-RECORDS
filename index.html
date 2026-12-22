@@ -241,6 +241,11 @@
   }
 
   testConnection();
+  const today = new Date();
+document.getElementById("today").textContent =
+  today.getFullYear() + "." +
+  String(today.getMonth() + 1).padStart(2, "0") + "." +
+  String(today.getDate()).padStart(2, "0");
     document.querySelectorAll(".menu button").forEach(button => {
     button.addEventListener("click", () => {
       document.querySelectorAll(".menu button").forEach(item => {
