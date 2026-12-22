@@ -465,7 +465,20 @@
 
       button.classList.add("active");
 
-      alert(button.textContent + " 메뉴를 선택했어요! 🧡");
+            const homePage = document.getElementById("home-page");
+      const datePage = document.getElementById("date-page");
+
+      if (button.dataset.page === "home") {
+        homePage.style.display = "block";
+        datePage.style.display = "none";
+      } else if (button.dataset.page === "date") {
+        homePage.style.display = "none";
+        datePage.style.display = "block";
+      } else {
+        homePage.style.display = "block";
+        datePage.style.display = "none";
+        alert(button.textContent + " 메뉴를 선택했어요! 🧡");
+      }
     });
   });
     const calendarDays = document.getElementById("calendar-days");
