@@ -318,6 +318,16 @@
 .calendar-days button:disabled {
   background: transparent;
 }
+.back-button {
+  border: 0;
+  background: transparent;
+  color: #e77d1b;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 0;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
   </style>
 </head>
 
@@ -391,6 +401,9 @@
 </section>
 
 <section id="date-page" style="display:none;">
+  <button id="back-home" class="back-button">
+  ← BACK
+</button>
   <h2 class="latest-title">DATE</h2>
   <p style="text-align:center; color:#a28d7b; font-size:12px;">
     의주의 순간을 날짜별로 모아보는 공간 ♡
@@ -458,29 +471,45 @@
     String(today.getDate()).padStart(2, "0");
 
   document.querySelectorAll(".menu button").forEach(button => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".menu button").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      button.classList.add("active");
-
-            const homePage = document.getElementById("home-page");
-      const datePage = document.getElementById("date-page");
-
-      if (button.dataset.page === "home") {
-        homePage.style.display = "block";
-        datePage.style.display = "none";
-      } else if (button.dataset.page === "date") {
-        homePage.style.display = "none";
-        datePage.style.display = "block";
-      } else {
-        homePage.style.display = "block";
-        datePage.style.display = "none";
-        alert(button.textContent + " 메뉴를 선택했어요! 🧡");
-      }
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".menu button").forEach(item => {
+      item.classList.remove("active");
     });
+
+    button.classList.add("active");
+
+    const homePage = document.getElementById("home-page");
+    const datePage = document.getElementById("date-page");
+    const menu = document.querySelector(".menu");
+
+    if (button.dataset.page === "home") {
+      homePage.style.display = "block";
+      datePage.style.display = "none";
+      menu.style.display = "grid";
+    } else if (button.dataset.page === "date") {
+      homePage.style.display = "none";
+      datePage.style.display = "block";
+      menu.style.display = "none";
+    } else {
+      homePage.style.display = "block";
+      datePage.style.display = "none";
+      menu.style.display = "grid";
+      alert(button.textContent + " 메뉴를 선택했어요! 🧡");
+    }
   });
+});
+
+document.getElementById("back-home").addEventListener("click", () => {
+  document.getElementById("home-page").style.display = "block";
+  document.getElementById("date-page").style.display = "none";
+  document.querySelector(".menu").style.display = "grid";
+
+  document.querySelectorAll(".menu button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  document.querySelector('.menu button[data-page="home"]').classList.add("active");
+});
     const calendarDays = document.getElementById("calendar-days");
   const calendarMonth = document.getElementById("calendar-month");
 
