@@ -172,13 +172,52 @@
   text-align: center;
 }
 
-    .search {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #efc69e;
-      border-radius: 5px;
-      font-size: 12px;
-    }
+    .search-title {
+  font-size: 19px;
+  font-weight: 600;
+  color: #222222;
+  border-bottom: 1px solid #f5d5b3;
+  padding-bottom: 9px;
+  margin-top: 28px;
+}
+
+.search-box {
+  border: 1px solid #edaa68;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 12px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.search-box p {
+  color: #704c31;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #edaa68;
+  border-radius: 8px;
+  padding: 0 10px;
+}
+
+.search {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  outline: none;
+  font-size: 12px;
+  background: transparent;
+}
+
+.search-input span {
+  color: #e77d1b;
+  font-size: 23px;
+}
 
     .guestbook {
       display: block;
@@ -254,11 +293,10 @@
   </div>
 </section>
       <h2>SEARCH</h2>
-      <input
-        class="search"
-        placeholder="날짜 · 제목 · 멤버 · 키워드"
-      >
-
+<input
+  class="search"
+  placeholder="날짜 · 제목 · 멤버 · 키워드"
+>
       <button class="guestbook">GUESTBOOK ♡</button>
 
       <h2>LATEST RECORDS</h2>
