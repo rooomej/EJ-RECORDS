@@ -162,15 +162,15 @@
       </p>
 
       <nav class="menu">
-        <button class="active">HOME</button>
-        <button>DATE</button>
-        <button>PHOTO</button>
-        <button>FANCAM</button>
-        <button>INSTAGRAM</button>
-        <button>TIKTOK</button>
-        <button>WEVERSE POST</button>
-        <button>WEVERSE LIVE</button>
-        <button>YOUTUBE</button>
+  <button class="active" data-page="home">HOME</button>
+  <button data-page="date">DATE</button>
+  <button data-page="photo">PHOTO</button>
+  <button data-page="fancam">FANCAM</button>
+  <button data-page="instagram">INSTAGRAM</button>
+  <button data-page="tiktok">TIKTOK</button>
+  <button data-page="weverse-post">WEVERSE POST</button>
+  <button data-page="weverse-live">WEVERSE LIVE</button>
+  <button data-page="youtube">YOUTUBE</button>
       </nav>
 
       <h2>PROFILE ૮(◉ ﻌ ◉ა)ɞ</h2>
@@ -236,6 +236,17 @@
   }
 
   testConnection();
+    document.querySelectorAll(".menu button").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".menu button").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      alert(button.textContent + " 메뉴를 선택했어요! 🧡");
+    });
+  });
 </script>
 </body>
 </html>
