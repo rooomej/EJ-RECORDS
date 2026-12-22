@@ -340,23 +340,24 @@
   <span>TOTAL <b id="total">0</b></span>
 </div>
 
-<div class="title-area">
-  <h1>EJ RECORDS ♡</h1>
-  <p>의주의 모든 순간을 소중하게 기록하는 공간</p>
-</div>
-
-      <nav class="menu">
-  <button class="active" data-page="home">HOME</button>
-  <button data-page="date">DATE</button>
-  <button data-page="photo">PHOTO</button>
-  <button data-page="fancam">FANCAM</button>
-  <button data-page="instagram">INSTAGRAM</button>
-  <button data-page="tiktok">TIKTOK</button>
-  <button data-page="weverse-post">WEVERSE POST</button>
-  <button data-page="weverse-live">WEVERSE LIVE</button>
-  <button data-page="youtube">YOUTUBE</button>
-      </nav>
 <section id="home-page">
+
+  <div class="title-area">
+    <h1>EJ RECORDS ♡</h1>
+    <p>의주의 모든 순간을 소중하게 기록하는 공간</p>
+  </div>
+
+  <nav class="menu">
+    <button class="active" data-page="home">HOME</button>
+    <button data-page="date">DATE</button>
+    <button data-page="photo">PHOTO</button>
+    <button data-page="fancam">FANCAM</button>
+    <button data-page="instagram">INSTAGRAM</button>
+    <button data-page="tiktok">TIKTOK</button>
+    <button data-page="weverse-post">WEVERSE POST</button>
+    <button data-page="weverse-live">WEVERSE LIVE</button>
+    <button data-page="youtube">YOUTUBE</button>
+  </nav>
   
       <h2 class="profile-title">
   <span>PROFILE</span>
@@ -480,20 +481,19 @@
 
     const homePage = document.getElementById("home-page");
     const datePage = document.getElementById("date-page");
-    const menu = document.querySelector(".menu");
-
+    
     if (button.dataset.page === "home") {
       homePage.style.display = "block";
       datePage.style.display = "none";
-      menu.style.display = "grid";
+      
     } else if (button.dataset.page === "date") {
       homePage.style.display = "none";
       datePage.style.display = "block";
-      menu.style.display = "none";
+      
     } else {
       homePage.style.display = "block";
       datePage.style.display = "none";
-      menu.style.display = "grid";
+      
       alert(button.textContent + " 메뉴를 선택했어요! 🧡");
     }
   });
@@ -502,8 +502,7 @@
 document.getElementById("back-home").addEventListener("click", () => {
   document.getElementById("home-page").style.display = "block";
   document.getElementById("date-page").style.display = "none";
-  document.querySelector(".menu").style.display = "grid";
-
+  
   document.querySelectorAll(".menu button").forEach(item => {
     item.classList.remove("active");
   });
