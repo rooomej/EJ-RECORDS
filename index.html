@@ -627,9 +627,38 @@ document.getElementById("back-home").addEventListener("click", () => {
       const recordsBox = document.getElementById("date-records");
 
 recordsBox.innerHTML = `
-  <p class="date-records-empty">
-    ${date}의 기록을 기다리고 있어요 ♡
-  </p>
+  <div class="date-record-card">
+    <div class="date-record-thumb">
+      <span class="date-record-icon">📷</span>
+    </div>
+    <div class="date-record-info">
+      <div class="date-record-type">PHOTO</div>
+      <div class="date-record-title">의주의 새로운 사진</div>
+      <div class="date-record-date">${date}</div>
+    </div>
+  </div>
+
+  <div class="date-record-card">
+    <div class="date-record-thumb">
+      <span class="date-record-icon">🎥</span>
+    </div>
+    <div class="date-record-info">
+      <div class="date-record-type">FANCAM</div>
+      <div class="date-record-title">음악방송 의주 직캠</div>
+      <div class="date-record-date">${date}</div>
+    </div>
+  </div>
+
+  <div class="date-record-card">
+    <div class="date-record-thumb">
+      <span class="date-record-icon">💬</span>
+    </div>
+    <div class="date-record-info">
+      <div class="date-record-type">WEVERSE POST</div>
+      <div class="date-record-title">의주의 새로운 게시물</div>
+      <div class="date-record-date">${date}</div>
+    </div>
+  </div>
 `;
       });
 
