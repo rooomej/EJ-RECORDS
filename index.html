@@ -403,6 +403,102 @@
   border-radius: 50%;
   background: #f28c28;
 }
+/* ADMIN PAGE */
+#admin-page {
+  margin-top: 25px;
+  padding: 18px 14px;
+  background: #ffffff;
+  border: 1px solid #f2d7bd;
+  border-radius: 12px;
+}
+
+#admin-page h2 {
+  text-align: center;
+  color: #e77d1b;
+  font-size: 20px;
+  margin: 5px 0 20px;
+}
+
+#admin-page label {
+  display: block;
+  color: #705b4b;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 15px 0 7px;
+}
+
+#admin-page input,
+#admin-page select,
+#admin-page textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #f2d7bd;
+  border-radius: 7px;
+  background: #fffdfb;
+  color: #40352d;
+  font-size: 13px;
+}
+
+#admin-page textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+#admin-page button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #e98225;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* ADMIN LOGIN */
+#admin-login {
+  margin-top: 25px;
+  padding: 22px 16px;
+  background: #ffffff;
+  border: 1px solid #f2d7bd;
+  border-radius: 12px;
+}
+
+#admin-login h2 {
+  text-align: center;
+  color: #e77d1b;
+  font-size: 20px;
+  margin: 5px 0 20px;
+}
+
+#admin-login label {
+  display: block;
+  color: #705b4b;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 15px 0 7px;
+}
+
+#admin-login input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #f2d7bd;
+  border-radius: 7px;
+  background: #fffdfb;
+  font-size: 13px;
+}
+
+#admin-login button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #e98225;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
   </style>
 </head>
 
@@ -433,6 +529,7 @@
     <button data-page="weverse-live">WEVERSE LIVE</button>
     <button data-page="youtube">YOUTUBE</button>
   </nav>
+<button id="admin-open" type="button" style="display:none;">ADMIN ♡</button>
   
       <h2 class="profile-title">
   <span>PROFILE</span>
@@ -558,24 +655,26 @@
 
     const homePage = document.getElementById("home-page");
     const datePage = document.getElementById("date-page");
-    
+    const adminPage = document.getElementById("admin-page");
+
+    adminPage.style.display = "none";
+
     if (button.dataset.page === "home") {
       homePage.style.display = "block";
       datePage.style.display = "none";
-      
+
     } else if (button.dataset.page === "date") {
       homePage.style.display = "none";
       datePage.style.display = "block";
-      
+
     } else {
       homePage.style.display = "block";
       datePage.style.display = "none";
-      
+
       alert(button.textContent + " 메뉴를 선택했어요! 🧡");
     }
   });
 });
-
 document.getElementById("back-home").addEventListener("click", () => {
   document.getElementById("home-page").style.display = "block";
   document.getElementById("date-page").style.display = "none";
@@ -682,6 +781,63 @@ recordsBox.innerHTML = `
 
   renderCalendar();
 </script>
+<section id="admin-login" style="display:none;">
+  <h2>ADMIN LOGIN ♡</h2>
+
+  <label>이메일</label>
+  <input id="admin-email" type="email" placeholder="관리자 이메일">
+
+  <label>비밀번호</label>
+  <input id="admin-password" type="password" placeholder="비밀번호">
+
+  <button id="admin-login-button" type="button">LOGIN ♡</button>
+</section>
+<section id="admin-page" style="display:none;">
+  <h2>NEW RECORD ♡</h2>
+
+  <label>자료 종류</label>
+  <select id="item-type">
+    <option>PHOTO</option>
+    <option>FANCAM</option>
+    <option>INSTAGRAM</option>
+    <option>TIKTOK</option>
+    <option>WEVERSE POST</option>
+    <option>WEVERSE LIVE</option>
+    <option>YOUTUBE</option>
+  </select>
+
+  <label>제목</label>
+  <input id="item-title" type="text" placeholder="기록 제목">
+
+  <label>날짜</label>
+  <input id="item-date" type="date">
+
+  <label>세부 분류</label>
+  <input id="item-category" type="text" placeholder="예: 쭈스타그램">
+
+  <label>플랫폼</label>
+  <input id="item-platform" type="text" placeholder="예: Weverse">
+
+  <label>원본 링크</label>
+  <input id="item-url" type="url" placeholder="게시물 주소">
+
+  <label>썸네일 주소</label>
+  <input id="item-thumbnail" type="url" placeholder="이미지 주소">
+
+  <label>멤버</label>
+  <input id="item-members" type="text" placeholder="예: EUIJOO">
+
+  <label>검색 키워드</label>
+  <input id="item-keywords" type="text" placeholder="검색어">
+
+  <label>내용</label>
+  <textarea id="item-content" placeholder="기록 내용"></textarea>
+
+  <label>추가 정보</label>
+  <textarea id="item-extra" placeholder="추가 메모"></textarea>
+
+  <button id="save-record">기록 등록하기 ♡</button>
+</section>
 </body>
 </html>
 
