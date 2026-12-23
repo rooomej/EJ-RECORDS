@@ -613,7 +613,52 @@
   </p>
 </div>
 </section>
+<section id="admin-page" style="display:none;">
+  <h2>NEW RECORD ♡</h2>
 
+  <label>자료 종류</label>
+  <select id="item-type">
+    <option>PHOTO</option>
+    <option>FANCAM</option>
+    <option>INSTAGRAM</option>
+    <option>TIKTOK</option>
+    <option>WEVERSE POST</option>
+    <option>WEVERSE LIVE</option>
+    <option>YOUTUBE</option>
+  </select>
+
+  <label>제목</label>
+  <input id="item-title" type="text" placeholder="기록 제목">
+
+  <label>날짜</label>
+  <input id="item-date" type="date">
+
+  <label>세부 분류</label>
+  <input id="item-category" type="text" placeholder="예: 쭈스타그램">
+
+  <label>플랫폼</label>
+  <input id="item-platform" type="text" placeholder="예: Weverse">
+
+  <label>원본 링크</label>
+  <input id="item-url" type="url" placeholder="게시물 주소">
+
+  <label>썸네일 주소</label>
+  <input id="item-thumbnail" type="url" placeholder="이미지 주소">
+
+  <label>멤버</label>
+  <input id="item-members" type="text" placeholder="예: EUIJOO">
+
+  <label>검색 키워드</label>
+  <input id="item-keywords" type="text" placeholder="검색어">
+
+  <label>내용</label>
+  <textarea id="item-content" placeholder="기록 내용"></textarea>
+
+  <label>추가 정보</label>
+  <textarea id="item-extra" placeholder="추가 메모"></textarea>
+
+  <button id="save-record">기록 등록하기 ♡</button>
+</section>
 
     </div>
   </main>
@@ -857,52 +902,6 @@ recordsBox.innerHTML = `
   renderCalendar();
 </script>
 
-<section id="admin-page" style="display:none;">
-  <h2>NEW RECORD ♡</h2>
-
-  <label>자료 종류</label>
-  <select id="item-type">
-    <option>PHOTO</option>
-    <option>FANCAM</option>
-    <option>INSTAGRAM</option>
-    <option>TIKTOK</option>
-    <option>WEVERSE POST</option>
-    <option>WEVERSE LIVE</option>
-    <option>YOUTUBE</option>
-  </select>
-
-  <label>제목</label>
-  <input id="item-title" type="text" placeholder="기록 제목">
-
-  <label>날짜</label>
-  <input id="item-date" type="date">
-
-  <label>세부 분류</label>
-  <input id="item-category" type="text" placeholder="예: 쭈스타그램">
-
-  <label>플랫폼</label>
-  <input id="item-platform" type="text" placeholder="예: Weverse">
-
-  <label>원본 링크</label>
-  <input id="item-url" type="url" placeholder="게시물 주소">
-
-  <label>썸네일 주소</label>
-  <input id="item-thumbnail" type="url" placeholder="이미지 주소">
-
-  <label>멤버</label>
-  <input id="item-members" type="text" placeholder="예: EUIJOO">
-
-  <label>검색 키워드</label>
-  <input id="item-keywords" type="text" placeholder="검색어">
-
-  <label>내용</label>
-  <textarea id="item-content" placeholder="기록 내용"></textarea>
-
-  <label>추가 정보</label>
-  <textarea id="item-extra" placeholder="추가 메모"></textarea>
-
-  <button id="save-record">기록 등록하기 ♡</button>
-</section>
 </body>
 </html>
 
