@@ -392,6 +392,17 @@
   color: #a28d7b;
   font-size: 11px;
 }
+.calendar-days button {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.calendar-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f28c28;
+}
   </style>
 </head>
 
@@ -601,7 +612,10 @@ document.getElementById("back-home").addEventListener("click", () => {
 
     for (let day = 1; day <= lastDate; day++) {
       const button = document.createElement("button");
-      button.textContent = day;
+      button.innerHTML = `
+  <span>${day}</span>
+ <span class="calendar-dot" style="display:none;"></span>
+`;
 
       const date = year + "-" +
         String(month + 1).padStart(2, "0") + "-" +
