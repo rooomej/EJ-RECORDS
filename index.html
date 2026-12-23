@@ -332,6 +332,20 @@
   margin-bottom: 12px;
   cursor: pointer;
 }
+.date-records {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.date-records-empty {
+  padding: 18px 12px;
+  margin: 0;
+  text-align: center;
+  color: #a28d7b;
+  font-size: 12px;
+}
   </style>
 </head>
 
@@ -429,9 +443,11 @@
     <div id="calendar-days" class="calendar-days"></div>
   </div>
 
-  <div id="date-records" class="latest">
+  <div id="date-records" class="date-records">
+  <p class="date-records-empty">
     날짜를 선택하면 해당 날짜의 기록이 보여요 ♡
-  </div>
+  </p>
+</div>
 </section>
 
 
