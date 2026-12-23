@@ -620,6 +620,71 @@
       SUPABASE_URL,
       SUPABASE_ANON_KEY
     );
+    const ADMIN_UID = "76211ac7-f214-4060-87cc-4a9572f15d6b";
+    // ADMIN LOGIN
+const adminLogin = document.getElementById("admin-login");
+const adminPage = document.getElementById("admin-page");
+const adminOpen = document.getElementById("admin-open");
+
+async function checkAdmin() {
+  const { data } = await supabaseClient.auth.getUser();
+
+  if (data.user && data.user.id === ADMIN_UID) {
+    adminOpen.style.display = "block";
+    adminLogin.style.display = "none";
+    document.getElementById("home-page").style.display = "block";
+  } else {
+    adminOpen.style.display = "none";
+    adminPage.style.display = "none";
+  }
+}
+
+function openAdminLogin() {
+  if (location.hash === "#admin") {
+    document.getElementById("home-page").style.display = "none";
+    document.getElementById("date-page").style.display = "none";
+    adminPage.style.display = "none";
+    adminLogin.style.display = "block";
+    checkAdmin();
+  }
+}
+
+document.getElementById("admin-login-button")
+  .addEventListener("click", async () => {
+    const email = document.getElementById("admin-email").value;
+    const password = document.getElementById("admin-password").value;
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      alert("로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.");
+      return;
+    }
+
+    if (data.user.id !== ADMIN_UID) {
+      await supabaseClient.auth.signOut();
+      alert("관리자 계정이 아니에요.");
+      return;
+    }
+
+    adminLogin.style.display = "none";
+    adminOpen.style.display = "block";
+    document.getElementById("home-page").style.display = "block";
+
+    alert("관리자 로그인 성공! 🧡");
+  });
+
+adminOpen.addEventListener("click", () => {
+  adminPage.style.display = "block";
+  document.getElementById("home-page").style.display = "none";
+  document.getElementById("date-page").style.display = "none";
+});
+
+window.addEventListener("hashchange", openAdminLogin);
+openAdminLogin();
 </script>
 <script>
   async function testConnection() {
