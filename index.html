@@ -346,6 +346,52 @@
   color: #a28d7b;
   font-size: 12px;
 }
+.date-record-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px;
+  border: 1px solid #f2d7bd;
+  border-radius: 8px;
+  background: #ffffff;
+}
+.date-record-thumb {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff1e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.date-record-icon {
+  font-size: 25px;
+  color: #e77d1b;
+}
+.date-record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.date-record-type {
+  color: #e77d1b;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.date-record-title {
+  color: #40352d;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.date-record-date {
+  color: #a28d7b;
+  font-size: 11px;
+}
   </style>
 </head>
 
@@ -564,8 +610,13 @@ document.getElementById("back-home").addEventListener("click", () => {
       button.addEventListener("click", () => {
         selectedDate = date;
         renderCalendar();
-        document.getElementById("date-records").textContent =
-          date + " 기록을 기다리고 있어요 ♡";
+      const recordsBox = document.getElementById("date-records");
+
+recordsBox.innerHTML = `
+  <p class="date-records-empty">
+    ${date}의 기록을 기다리고 있어요 ♡
+  </p>
+`;
       });
 
       if (selectedDate === date) {
