@@ -499,6 +499,31 @@
   font-size: 14px;
   font-weight: 600;
 }
+/* RECORD TYPE BUTTONS */
+.record-type-buttons {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 5px 0 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.record-type-buttons button {
+  flex: 0 0 auto;
+  padding: 9px 15px;
+  border: 1px solid #e98225;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #e77d1b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.record-type-buttons button.active {
+  background: #e98225;
+  color: #ffffff;
+}
   </style>
 </head>
 
@@ -630,16 +655,18 @@
   <h2>NEW RECORD ♡</h2>
 
   <label>자료 종류</label>
-  <select id="item-type">
-    <option>PHOTO</option>
-    <option>FANCAM</option>
-    <option>INSTAGRAM</option>
-    <option>TIKTOK</option>
-    <option>WEVERSE POST</option>
-    <option>WEVERSE LIVE</option>
-    <option>YOUTUBE</option>
-  </select>
 
+<input type="hidden" id="item-type" value="PHOTO">
+
+<div class="record-type-buttons" id="record-type-buttons">
+  <button type="button" class="active" data-type="PHOTO">PHOTO</button>
+  <button type="button" data-type="FANCAM">FANCAM</button>
+  <button type="button" data-type="INSTAGRAM">INSTAGRAM</button>
+  <button type="button" data-type="TIKTOK">TIKTOK</button>
+  <button type="button" data-type="WEVERSE POST">WEVERSE POST</button>
+  <button type="button" data-type="WEVERSE LIVE">WEVERSE LIVE</button>
+  <button type="button" data-type="YOUTUBE">YOUTUBE</button>
+</div>
   <label>제목</label>
   <input id="item-title" type="text" placeholder="기록 제목">
 
@@ -647,8 +674,10 @@
   <input id="item-date" type="date">
 
   <label>세부 분류</label>
-  <input id="item-category" type="text" placeholder="예: 쭈스타그램">
 
+<input type="hidden" id="item-category" value="">
+
+<div class="record-type-buttons" id="category-buttons"></div>
   <label>플랫폼</label>
   <input id="item-platform" type="text" placeholder="예: Weverse">
 
@@ -792,6 +821,66 @@ document.getElementById("reset-password-button")
     document.getElementById("reset-password-page").style.display = "none";
     document.getElementById("admin-login").style.display = "block";
   });
+  // RECORD TYPE BUTTON SELECT
+const recordTypeButtons = document.querySelectorAll(
+  "#record-type-buttons button"
+);
+
+const itemTypeInput = document.getElementById("item-type");
+
+recordTypeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    recordTypeButtons.forEach((btn) => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    itemTypeInput.value = button.dataset.type;
+  });
+});
+// CATEGORY BUTTONS
+const categoryButtons = document.getElementById("category-buttons");
+const itemCategoryInput = document.getElementById("item-category");
+
+const categoryOptions = {
+  PHOTO: [],
+  FANCAM: [],
+  INSTAGRAM: ["쭈스타그램", "앤팀인스타"],
+  TIKTOK: ["공식 틱톡", "챌린지"],
+  "WEVERSE POST": [],
+  "WEVERSE LIVE": ["쭈락방", "유닛라방"],
+  YOUTUBE: ["콘텐츠", "비하인드", "음방", "뮤비"]
+};
+
+function renderCategoryButtons(type) {
+  categoryButtons.innerHTML = "";
+  itemCategoryInput.value = "";
+
+  (categoryOptions[type] || []).forEach((name) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+
+    button.addEventListener("click", () => {
+      categoryButtons.querySelectorAll("button").forEach((btn) => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      itemCategoryInput.value = name;
+    });
+
+    categoryButtons.appendChild(button);
+  });
+}
+
+recordTypeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    renderCategoryButtons(button.dataset.type);
+  });
+});
+
+renderCategoryButtons(itemTypeInput.value);
 </script>
 <script>
   async function testConnection() {
