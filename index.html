@@ -502,27 +502,38 @@
 /* RECORD TYPE BUTTONS */
 .record-type-buttons {
   display: flex;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 6px;
   overflow-x: auto;
+  overflow-y: hidden;
   white-space: nowrap;
-  padding: 5px 0 10px;
+  padding: 4px 0 8px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.record-type-buttons::-webkit-scrollbar {
+  display: none;
 }
 
 .record-type-buttons button {
   flex: 0 0 auto;
-  padding: 9px 15px;
+  padding: 7px 11px;
+  min-height: 30px;
   border: 1px solid #e98225;
-  border-radius: 20px;
+  border-radius: 7px;
   background: #ffffff;
   color: #e77d1b;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .record-type-buttons button.active {
   background: #e98225;
   color: #ffffff;
+  border-color: #e98225;
 }
   </style>
 </head>
