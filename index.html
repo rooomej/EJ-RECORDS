@@ -521,6 +521,19 @@
 
   <button id="admin-login-button" type="button">LOGIN ♡</button>
 </section>
+<section id="reset-password-page" style="display:none;">
+  <h2>NEW PASSWORD ♡</h2>
+
+  <label>새 비밀번호</label>
+  <input id="new-password" type="password" placeholder="새 비밀번호 입력">
+
+  <label>새 비밀번호 확인</label>
+  <input id="confirm-password" type="password" placeholder="한 번 더 입력">
+
+  <button id="reset-password-button" type="button">
+    비밀번호 변경하기 ♡
+  </button>
+</section>
 <section id="home-page">
 
   <div class="title-area">
@@ -740,6 +753,45 @@ adminOpen.addEventListener("click", () => {
 
 window.addEventListener("hashchange", openAdminLogin);
 openAdminLogin();
+// PASSWORD RESET
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    document.getElementById("home-page").style.display = "none";
+    document.getElementById("date-page").style.display = "none";
+    document.getElementById("admin-login").style.display = "none";
+    document.getElementById("admin-page").style.display = "none";
+    document.getElementById("reset-password-page").style.display = "block";
+  }
+});
+
+document.getElementById("reset-password-button")
+  .addEventListener("click", async () => {
+    const password = document.getElementById("new-password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+
+    if (password.length < 6) {
+      alert("비밀번호는 6자 이상 입력해 주세요.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      alert("비밀번호가 서로 달라요.");
+      return;
+    }
+
+    const { error } = await supabaseClient.auth.updateUser({
+      password: password
+    });
+
+    if (error) {
+      alert("변경 실패: " + error.message);
+      return;
+    }
+
+    alert("비밀번호가 변경됐어요! 🧡");
+    document.getElementById("reset-password-page").style.display = "none";
+    document.getElementById("admin-login").style.display = "block";
+  });
 </script>
 <script>
   async function testConnection() {
