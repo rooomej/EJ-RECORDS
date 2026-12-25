@@ -979,6 +979,95 @@ updatePhotoUpload();
 
   testConnection();
 
+// SAVE RECORD + PHOTO UPLOAD
+document.getElementById("save-record").addEventListener("click", async () => {
+  const saveButton = document.getElementById("save-record");
+
+  const itemType = document.getElementById("item-type").value;
+  const title = document.getElementById("item-title").value.trim();
+  const itemDate = document.getElementById("item-date").value;
+  const photoFile = photoInput.files[0];
+
+  if (!title || !itemDate) {
+    alert("제목과 날짜를 입력해 주세요! 🧡");
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = "저장 중...";
+
+  let uploadedPath = null;
+
+  try {
+    let thumbnailUrl =
+      document.getElementById("item-thumbnail").value.trim() || null;
+
+    let storagePath = null;
+
+    // PHOTO 파일 업로드
+    if (itemType === "PHOTO" && photoFile) {
+      const safeName = photoFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath = Date.now() + "-" + safeName;
+
+      const { error: uploadError } = await supabaseClient
+        .storage
+        .from("ej-photos")
+        .upload(filePath, photoFile, {
+          cacheControl: "3600",
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      uploadedPath = filePath;
+      storagePath = filePath;
+
+      const { data: publicData } = supabaseClient
+        .storage
+        .from("ej-photos")
+        .getPublicUrl(filePath);
+
+      thumbnailUrl = publicData.publicUrl;
+    }
+
+    const record = {
+      item_type: itemType,
+      title: title,
+      item_date: itemDate,
+      item_url: document.getElementById("item-url").value.trim() || null,
+      item_category: document.getElementById("item-category").value || null,
+      platform: document.getElementById("item-platform").value.trim() || null,
+      content: document.getElementById("item-content").value.trim() || null,
+      thumbnail_url: thumbnailUrl,
+      member_names: document.getElementById("item-members").value.trim() || null,
+      keywords: document.getElementById("item-keywords").value.trim() || null,
+      extra_info: document.getElementById("item-extra").value.trim() || null,
+      storage_path: storagePath
+    };
+
+    const { error } = await supabaseClient
+      .from("archive_items")
+      .insert(record);
+
+    if (error) throw error;
+
+    alert("기록이 저장됐어요! 🧡");
+
+  } catch (error) {
+    if (uploadedPath) {
+      await supabaseClient.storage
+        .from("ej-photos")
+        .remove([uploadedPath]);
+    }
+
+    alert("저장 실패: " + error.message);
+
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "기록 등록하기 ♡";
+  }
+});
+
   const today = new Date();
   document.getElementById("today").textContent =
     today.getFullYear() + "." +
