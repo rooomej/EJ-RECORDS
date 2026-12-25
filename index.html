@@ -925,10 +925,23 @@ recordTypeButtons.forEach((button) => {
 });
 
 renderCategoryButtons(itemTypeInput.value);
-// PHOTO PREVIEW
+// PHOTO UPLOAD DISPLAY
 const photoInput = document.getElementById("item-photo");
 const photoPreviewBox = document.getElementById("photo-preview-box");
 const photoPreview = document.getElementById("photo-preview");
+const photoUploadLabel = photoInput.previousElementSibling;
+
+function updatePhotoUpload() {
+  const isPhoto = itemTypeInput.value === "PHOTO";
+
+  photoUploadLabel.style.display = isPhoto ? "block" : "none";
+  photoInput.style.display = isPhoto ? "block" : "none";
+
+  if (!isPhoto) {
+    photoInput.value = "";
+    photoPreviewBox.style.display = "none";
+  }
+}
 
 photoInput.addEventListener("change", () => {
   const file = photoInput.files[0];
@@ -941,6 +954,12 @@ photoInput.addEventListener("change", () => {
   photoPreview.src = URL.createObjectURL(file);
   photoPreviewBox.style.display = "block";
 });
+
+recordTypeButtons.forEach((button) => {
+  button.addEventListener("click", updatePhotoUpload);
+});
+
+updatePhotoUpload();
 </script>
 <script>
   async function testConnection() {
