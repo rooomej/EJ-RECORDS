@@ -724,6 +724,13 @@
   <label>썸네일 주소</label>
   <input id="item-thumbnail" type="url" placeholder="이미지 주소">
 
+<label>사진 업로드 (PHOTO)</label>
+<input id="item-photo" type="file" accept="image/*">
+
+<div id="photo-preview-box" style="display:none;">
+  <img id="photo-preview" style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;">
+</div>
+
   <label>멤버</label>
   <input id="item-members" type="text" placeholder="예: EUIJOO">
 
@@ -918,6 +925,22 @@ recordTypeButtons.forEach((button) => {
 });
 
 renderCategoryButtons(itemTypeInput.value);
+// PHOTO PREVIEW
+const photoInput = document.getElementById("item-photo");
+const photoPreviewBox = document.getElementById("photo-preview-box");
+const photoPreview = document.getElementById("photo-preview");
+
+photoInput.addEventListener("change", () => {
+  const file = photoInput.files[0];
+
+  if (!file) {
+    photoPreviewBox.style.display = "none";
+    return;
+  }
+
+  photoPreview.src = URL.createObjectURL(file);
+  photoPreviewBox.style.display = "block";
+});
 </script>
 <script>
   async function testConnection() {
