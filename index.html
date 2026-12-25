@@ -494,6 +494,28 @@
   background: #e98225;
   color: #ffffff;
 }
+/* MEMBER BUTTONS */
+#member-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#member-buttons button {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 10px;
+  border: 1px solid #e98225;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #e77d1b;
+  font-size: 11px;
+}
+
+#member-buttons button.active {
+  background: #e98225;
+  color: #ffffff;
+}
 /* ADMIN LOGIN */
 #admin-login {
   margin-top: 25px;
@@ -723,38 +745,64 @@
   <label>날짜</label>
   <input id="item-date" type="date">
 
+<div id="category-field">
   <label>세부 분류</label>
-
-<input type="hidden" id="item-category" value="">
-
-<div class="record-type-buttons" id="category-buttons"></div>
-  <label>플랫폼</label>
-  <input id="item-platform" type="text" placeholder="예: Weverse">
-
-  <label>원본 링크</label>
-  <input id="item-url" type="url" placeholder="게시물 주소">
-
-  <label>썸네일 주소</label>
-  <input id="item-thumbnail" type="url" placeholder="이미지 주소">
-
-<label>사진 업로드 (PHOTO)</label>
-<input id="item-photo" type="file" accept="image/*">
-
-<div id="photo-preview-box" style="display:none;">
-  <img id="photo-preview" style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;">
+  <input type="hidden" id="item-category" value="">
+  <div class="record-type-buttons" id="category-buttons"></div>
 </div>
 
-  <label>멤버</label>
-  <input id="item-members" type="text" placeholder="예: EUIJOO">
+<div id="platform-field">
+  <label>플랫폼</label>
+  <input id="item-platform" type="text" placeholder="예: Weverse">
+</div>
+<div id="url-field">
+  <label>원본 링크</label>
+  <input id="item-url" type="url" placeholder="게시물 주소">
+</div>
 
+<div id="thumbnail-field">
+  <label>썸네일 주소</label>
+  <input id="item-thumbnail" type="url" placeholder="이미지 주소">
+</div>
+<div id="photo-field">
+  <label>사진 업로드 (PHOTO)</label>
+  <input id="item-photo" type="file" accept="image/*">
+
+  <div id="photo-preview-box" style="display:none;">
+    <img id="photo-preview" style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;">
+  </div>
+</div>
+ <div id="members-field">
+  <label>멤버</label>
+
+  <input type="hidden" id="item-members" value="">
+
+  <div id="member-buttons" class="member-buttons">
+    <button type="button" data-member="의주">의주</button>
+    <button type="button" data-member="후마">후마</button>
+    <button type="button" data-member="케이">케이</button>
+    <button type="button" data-member="니콜라스">니콜라스</button>
+    <button type="button" data-member="유마">유마</button>
+    <button type="button" data-member="조">조</button>
+    <button type="button" data-member="하루아">하루아</button>
+    <button type="button" data-member="타키">타키</button>
+    <button type="button" data-member="마키">마키</button>
+  </div>
+</div>
+
+ <div id="keywords-field">
   <label>검색 키워드</label>
   <input id="item-keywords" type="text" placeholder="검색어">
-
+</div>
+<div id="content-field">
   <label>내용</label>
   <textarea id="item-content" placeholder="기록 내용"></textarea>
+</div>
 
+<div id="extra-field">
   <label>추가 정보</label>
   <textarea id="item-extra" placeholder="추가 메모"></textarea>
+</div>
 
   <button id="save-record">기록 등록하기 ♡</button>
 </section>
@@ -885,6 +933,22 @@ const recordTypeButtons = document.querySelectorAll(
 
 const itemTypeInput = document.getElementById("item-type");
 
+function updateRecordFields(type) {
+  const photoFields = [
+    "category-field",
+    "platform-field",
+    "url-field",
+    "thumbnail-field",
+    "content-field",
+    "extra-field"
+  ];
+
+  photoFields.forEach((id) => {
+    document.getElementById(id).style.display =
+      type === "PHOTO" ? "none" : "";
+  });
+}
+
 recordTypeButtons.forEach((button) => {
   button.addEventListener("click", () => {
     recordTypeButtons.forEach((btn) => {
@@ -892,7 +956,12 @@ recordTypeButtons.forEach((button) => {
     });
 
     button.classList.add("active");
-    itemTypeInput.value = button.dataset.type;
+
+    const type = button.dataset.type;
+    itemTypeInput.value = type;
+
+    updateRecordFields(type);
+    renderCategoryButtons(type);
   });
 });
 // CATEGORY BUTTONS
@@ -930,14 +999,28 @@ function renderCategoryButtons(type) {
     categoryButtons.appendChild(button);
   });
 }
-
+updateRecordFields(itemTypeInput.value);
+renderCategoryButtons(itemTypeInput.value);
 recordTypeButtons.forEach((button) => {
   button.addEventListener("click", () => {
     renderCategoryButtons(button.dataset.type);
   });
 });
+// MEMBER BUTTONS
+const memberButtons = document.querySelectorAll("#member-buttons button");
+const itemMembersInput = document.getElementById("item-members");
 
-renderCategoryButtons(itemTypeInput.value);
+memberButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    button.classList.toggle("active");
+
+    const selectedMembers = Array.from(
+      document.querySelectorAll("#member-buttons button.active")
+    ).map((btn) => btn.dataset.member);
+
+    itemMembersInput.value = selectedMembers.join(", ");
+  });
+});
 // PHOTO UPLOAD DISPLAY
 const photoInput = document.getElementById("item-photo");
 const photoPreviewBox = document.getElementById("photo-preview-box");
