@@ -446,13 +446,20 @@
 
 /* DATE INPUT FIX */
 #admin-page input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
   display: block;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
+  max-width: 100%;
   height: 46px;
+  min-height: 46px;
+  max-height: 46px;
+  padding: 11px;
   box-sizing: border-box;
   font-size: 13px;
+  line-height: normal;
+  text-align: left;
 }
 #admin-page button {
   width: 100%;
