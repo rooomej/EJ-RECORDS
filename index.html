@@ -410,6 +410,9 @@
   background: #ffffff;
   border: 1px solid #f2d7bd;
   border-radius: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
 }
 
 #admin-page h2 {
@@ -430,41 +433,44 @@
 #admin-page input,
 #admin-page select,
 #admin-page textarea {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 11px;
   border: 1px solid #f2d7bd;
   border-radius: 7px;
   background: #fffdfb;
   color: #40352d;
   font-size: 13px;
+  box-sizing: border-box;
 }
 
 #admin-page textarea {
   min-height: 75px;
   resize: vertical;
 }
-#admin-page input[type="date"] {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  text-align: center;
-  text-align-last: center;
-  padding: 10px;
-}
-/* DATE INPUT FIX */
-#admin-page input[type="date"] {
-  display: block;
+
+/* DATE INPUT */
+#admin-page .date-field {
   width: 100%;
   min-width: 0;
-  max-width: 100%;
-  height: 41px;
-  padding: 0 11px;
-  box-sizing: border-box;
-  font-size: 13px;
-  margin: 0;
 }
 
+#admin-page .date-field input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 8px 11px;
+  margin: 0;
+  box-sizing: border-box;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* GENERAL BUTTON */
 #admin-page button {
   width: 100%;
   margin-top: 20px;
@@ -476,16 +482,8 @@
   font-size: 14px;
   font-weight: 600;
 }
-#admin-page .record-type-buttons button {
-  background: #ffffff;
-  color: #e77d1b;
-  border: 1px solid #e98225;
-}
 
-#admin-page .record-type-buttons button.active {
-  background: #e98225;
-  color: #ffffff;
-}
+/* RECORD TYPE BUTTONS */
 #admin-page .record-type-buttons button {
   width: auto;
   margin-top: 0;
@@ -502,6 +500,7 @@
   background: #e98225;
   color: #ffffff;
 }
+
 /* MEMBER BUTTONS */
 #member-buttons {
   display: flex;
@@ -750,8 +749,10 @@
   <label>제목</label>
   <input id="item-title" type="text" placeholder="기록 제목">
 
-  <label>날짜</label>
+  <label for="item-date">날짜</label>
+<div class="date-field">
   <input id="item-date" type="date">
+</div>
 
 <div id="category-field">
   <label>세부 분류</label>
