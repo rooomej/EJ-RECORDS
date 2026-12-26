@@ -1277,7 +1277,58 @@ document.getElementById("save-record").addEventListener("click", async () => {
     saveButton.textContent = "기록 등록하기 ♡";
   }
 });
+// LOAD PHOTO RECORDS
+async function loadPhotoRecords() {
+  const photoRecords = document.getElementById("photo-records");
+  const sortSelect = document.getElementById("photo-sort");
 
+  photoRecords.textContent = "사진을 불러오는 중...";
+
+  const ascending = sortSelect.value === "oldest";
+
+  const { data, error } = await supabaseClient
+    .from("archive_items")
+    .select("*")
+    .eq("item_type", "PHOTO")
+    .eq("is_deleted", false)
+    .order("item_date", { ascending: ascending });
+
+  if (error) {
+    photoRecords.textContent = "사진을 불러오지 못했어요.";
+    console.error(error);
+    return;
+  }
+
+  photoRecords.innerHTML = "";
+
+  data.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "photo-card";
+
+    if (item.thumbnail_url) {
+      const img = document.createElement("img");
+      img.src = item.thumbnail_url;
+      img.alt = item.title || "PHOTO";
+      card.appendChild(img);
+    }
+
+    const title = document.createElement("div");
+    title.className = "photo-card-title";
+    title.textContent = item.title || "";
+
+    const date = document.createElement("div");
+    date.className = "photo-card-date";
+    date.textContent = item.item_date || "";
+
+    card.appendChild(title);
+    card.appendChild(date);
+    photoRecords.appendChild(card);
+  });
+}
+
+document.getElementById("photo-sort").addEventListener("change", loadPhotoRecords);
+
+loadPhotoRecords();
   const today = new Date();
   document.getElementById("today").textContent =
     today.getFullYear() + "." +
