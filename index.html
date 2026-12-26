@@ -697,7 +697,7 @@
   <main class="frame">
     <div class="inner">
 
-   <div class="stats">
+<div class="stats" id="home-stats">
   <span>TODAY <b id="today">0</b></span>
   <span>TOTAL <b id="total">0</b></span>
 </div>
@@ -1347,25 +1347,30 @@ loadPhotoRecords();
 const datePage = document.getElementById("date-page");
 const photoPage = document.getElementById("photo-page");
 const adminPage = document.getElementById("admin-page");
+const homeStats = document.getElementById("home-stats");
 
-    adminPage.style.display = "none";
+adminPage.style.display = "none";
 
-    if (button.dataset.page === "home") {
+if (button.dataset.page === "home") {
+  homeStats.style.display = "flex";
   homePage.style.display = "block";
   datePage.style.display = "none";
   photoPage.style.display = "none";
 
 } else if (button.dataset.page === "date") {
+  homeStats.style.display = "none";
   homePage.style.display = "none";
   datePage.style.display = "block";
   photoPage.style.display = "none";
 
 } else if (button.dataset.page === "photo") {
+  homeStats.style.display = "none";
   homePage.style.display = "none";
   datePage.style.display = "none";
   photoPage.style.display = "block";
 
 } else {
+  homeStats.style.display = "none";
   homePage.style.display = "block";
   datePage.style.display = "none";
   photoPage.style.display = "none";
@@ -1377,7 +1382,8 @@ const adminPage = document.getElementById("admin-page");
 document.getElementById("back-home").addEventListener("click", () => {
   document.getElementById("home-page").style.display = "block";
   document.getElementById("date-page").style.display = "none";
-  
+  document.getElementById("home-stats").style.display = "flex";
+
   document.querySelectorAll(".menu button").forEach(item => {
     item.classList.remove("active");
   });
@@ -1387,6 +1393,7 @@ document.getElementById("back-home").addEventListener("click", () => {
 document.getElementById("back-photo").addEventListener("click", () => {
   document.getElementById("home-page").style.display = "block";
   document.getElementById("photo-page").style.display = "none";
+  document.getElementById("home-stats").style.display = "flex";
 
   document.querySelectorAll(".menu button").forEach(item => {
     item.classList.remove("active");
@@ -1394,6 +1401,7 @@ document.getElementById("back-photo").addEventListener("click", () => {
 
   document.querySelector('.menu button[data-page="home"]').classList.add("active");
 });
+
     const calendarDays = document.getElementById("calendar-days");
   const calendarMonth = document.getElementById("calendar-month");
 
