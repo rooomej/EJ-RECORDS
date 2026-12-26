@@ -612,6 +612,84 @@
   color: #ffffff;
   border-color: #e98225;
 }
+
+/* PHOTO PAGE */
+#photo-page {
+  margin-top: 16px;
+}
+
+#photo-page .back-button {
+  margin-bottom: 0;
+}
+
+#photo-page .photo-title {
+  color: #292929;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 55px 0 0;
+  line-height: 1.2;
+}
+
+.photo-divider {
+  width: 100%;
+  height: 1px;
+  background: #ebcdae;
+  margin-top: 1px;
+}
+
+.photo-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+#photo-sort {
+  width: auto;
+  min-width: 82px;
+  padding: 7px 9px;
+  border: 1px solid #e98225;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #e77d1b;
+  font-size: 11px;
+}
+
+.photo-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.photo-card {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #ebc49e;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.photo-card-title {
+  margin-top: 7px;
+  color: #40352d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.photo-card-date {
+  margin-top: 4px;
+  color: #999999;
+  font-size: 10px;
+}
+
   </style>
 </head>
 
@@ -738,6 +816,24 @@
     날짜를 선택하면 해당 날짜의 기록이 보여요 ♡
   </p>
 </div>
+</section>
+<section id="photo-page" style="display:none;">
+  <button id="back-photo" class="back-button">
+    ← BACK
+  </button>
+
+  <h2 class="photo-title">PHOTO</h2>
+
+  <div class="photo-divider"></div>
+
+  <div class="photo-toolbar">
+    <select id="photo-sort">
+      <option value="newest">최신순</option>
+      <option value="oldest">오래된순</option>
+    </select>
+  </div>
+
+  <div id="photo-records" class="photo-records"></div>
 </section>
 <section id="admin-page" style="display:none;">
   <h2>NEW RECORD ♡</h2>
@@ -1197,31 +1293,50 @@ document.getElementById("save-record").addEventListener("click", async () => {
     button.classList.add("active");
 
     const homePage = document.getElementById("home-page");
-    const datePage = document.getElementById("date-page");
-    const adminPage = document.getElementById("admin-page");
+const datePage = document.getElementById("date-page");
+const photoPage = document.getElementById("photo-page");
+const adminPage = document.getElementById("admin-page");
 
     adminPage.style.display = "none";
 
     if (button.dataset.page === "home") {
-      homePage.style.display = "block";
-      datePage.style.display = "none";
+  homePage.style.display = "block";
+  datePage.style.display = "none";
+  photoPage.style.display = "none";
 
-    } else if (button.dataset.page === "date") {
-      homePage.style.display = "none";
-      datePage.style.display = "block";
+} else if (button.dataset.page === "date") {
+  homePage.style.display = "none";
+  datePage.style.display = "block";
+  photoPage.style.display = "none";
 
-    } else {
-      homePage.style.display = "block";
-      datePage.style.display = "none";
+} else if (button.dataset.page === "photo") {
+  homePage.style.display = "none";
+  datePage.style.display = "none";
+  photoPage.style.display = "block";
 
-      alert(button.textContent + " 메뉴를 선택했어요! 🧡");
-    }
-  });
+} else {
+  homePage.style.display = "block";
+  datePage.style.display = "none";
+  photoPage.style.display = "none";
+
+  alert(button.textContent + " 메뉴를 선택했어요! 🧡");
+}
+});
 });
 document.getElementById("back-home").addEventListener("click", () => {
   document.getElementById("home-page").style.display = "block";
   document.getElementById("date-page").style.display = "none";
   
+  document.querySelectorAll(".menu button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  document.querySelector('.menu button[data-page="home"]').classList.add("active");
+});
+document.getElementById("back-photo").addEventListener("click", () => {
+  document.getElementById("home-page").style.display = "block";
+  document.getElementById("photo-page").style.display = "none";
+
   document.querySelectorAll(".menu button").forEach(item => {
     item.classList.remove("active");
   });
