@@ -887,6 +887,20 @@
 <div id="thumbnail-field">
   <label>썸네일 주소</label>
   <input id="item-thumbnail" type="url" placeholder="이미지 주소">
+
+  <div id="fancam-preview-box" style="display:none; margin-top:10px;">
+    <img id="fancam-preview"
+      style="width:100%; border-radius:10px; display:block;">
+  </div>
+</div>
+<div id="fancam-song-field">
+  <label>노래 제목</label>
+  <input id="item-song" type="text" placeholder="노래 제목">
+</div>
+
+<div id="fancam-show-field">
+  <label>음악방송 이름</label>
+  <input id="item-show" type="text" placeholder="예: Music Bank">
 </div>
 <div id="photo-field">
   <label>사진 업로드 (PHOTO)</label>
@@ -1068,9 +1082,19 @@ function updateRecordFields(type) {
   ];
 
   photoFields.forEach((id) => {
-    document.getElementById(id).style.display =
-      type === "PHOTO" ? "none" : "";
-  });
+  document.getElementById(id).style.display =
+    type === "PHOTO" ? "none" : "";
+});
+
+// FANCAM 전용 입력칸
+document.getElementById("fancam-song-field").style.display =
+  type === "FANCAM" ? "block" : "none";
+
+document.getElementById("fancam-show-field").style.display =
+  type === "FANCAM" ? "block" : "none";
+
+document.getElementById("members-field").style.display =
+  type === "FANCAM" ? "none" : "";
 }
 
 recordTypeButtons.forEach((button) => {
@@ -1178,6 +1202,30 @@ photoInput.addEventListener("change", () => {
 recordTypeButtons.forEach((button) => {
   button.addEventListener("click", updatePhotoUpload);
 });
+// FANCAM YOUTUBE THUMBNAIL PREVIEW
+const fancamUrlInput = document.getElementById("item-url");
+const fancamPreviewBox = document.getElementById("fancam-preview-box");
+const fancamPreview = document.getElementById("fancam-preview");
+
+fancamUrlInput.addEventListener("input", () => {
+  const url = fancamUrlInput.value.trim();
+
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+
+  if (!match) {
+    fancamPreviewBox.style.display = "none";
+    return;
+  }
+
+  const videoId = match[1];
+
+  fancamPreview.src =
+    "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+document.getElementById("item-thumbnail").value = fancamPreview.src;
+  fancamPreviewBox.style.display = "block";
+});
 
 updatePhotoUpload();
 </script>
@@ -1259,6 +1307,8 @@ document.getElementById("save-record").addEventListener("click", async () => {
       platform: document.getElementById("item-platform").value.trim() || null,
       content: document.getElementById("item-content").value.trim() || null,
       thumbnail_url: thumbnailUrl,
+      song_title: document.getElementById("item-song").value.trim() || null,
+      music_show: document.getElementById("item-show").value.trim() || null,
       member_names: document.getElementById("item-members").value.trim() || null,
       keywords: document.getElementById("item-keywords").value.trim() || null,
       extra_info: document.getElementById("item-extra").value.trim() || null,
