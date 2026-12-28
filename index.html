@@ -1099,7 +1099,10 @@ thumbnailLabel.style.display =
 document.getElementById("item-thumbnail").style.display =
   type === "FANCAM" ? "none" : "";
 
-  // FANCAM 전용 입력칸
+document.getElementById("photo-field").style.display =
+  type === "PHOTO" ? "block" : "none";
+  
+    // FANCAM 전용 입력칸
   document.getElementById("fancam-song-field").style.display = "none";
 
   document.getElementById("fancam-show-field").style.display =
