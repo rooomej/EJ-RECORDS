@@ -701,7 +701,97 @@
 #fancam-song-field {
   display: none !important;
 }
+/* FANCAM PAGE */
+#fancam-page {
+  margin-top: 16px;
+}
 
+#fancam-page .back-button {
+  position: relative;
+  top: -4px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#fancam-page .fancam-title {
+  color: #292929;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 25px 0 0;
+  line-height: 1.2;
+}
+
+.fancam-divider {
+  width: 100%;
+  height: 1px;
+  background: #ebcdae;
+  margin-top: 12px;
+}
+
+.fancam-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+#fancam-sort {
+  width: auto;
+  min-width: 82px;
+  padding: 7px 9px;
+  border: 1px solid #e98225;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #e77d1b;
+  font-size: 11px;
+}
+
+.fancam-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fancam-card {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #ebc49e;
+  border-radius: 8px;
+  background: #ffffff;
+  text-decoration: none;
+}
+
+.fancam-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.fancam-card-title {
+  margin-top: 7px;
+  color: #40352d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fancam-card-date {
+  margin-top: 4px;
+  color: #999999;
+  font-size: 10px;
+}
+
+.fancam-show-tag {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 7px;
+  border: 1px solid #f0a04d;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #e77d1b;
+  font-size: 10px;
+}
   </style>
 </head>
 
@@ -748,6 +838,7 @@
     <button class="active" data-page="home">HOME</button>
     <button data-page="date">DATE</button>
     <button data-page="photo">PHOTO</button>
+    <button data-page="fancam">FANCAM</button>
     <button data-page="fancam">FANCAM</button>
     <button data-page="instagram">INSTAGRAM</button>
     <button data-page="tiktok">TIKTOK</button>
@@ -849,7 +940,27 @@
 
   <div id="photo-records" class="photo-records"></div>
 </section>
+<!-- FANCAM PAGE -->
+<section id="fancam-page" style="display:none;">
+  <button id="back-fancam" class="back-button">
+    ← BACK
+  </button>
+
+  <h2 class="fancam-title">FANCAM</h2>
+
+  <div class="fancam-divider"></div>
+
+  <div class="fancam-toolbar">
+    <select id="fancam-sort">
+      <option value="newest">최신순</option>
+      <option value="oldest">오래된순</option>
+    </select>
+  </div>
+
+  <div id="fancam-records" class="fancam-records"></div>
+</section>
 <section id="admin-page" style="display:none;">
+  
   <h2>NEW RECORD ♡</h2>
 
   <label>자료 종류</label>
@@ -1320,28 +1431,6 @@ document.getElementById("save-record").addEventListener("click", async () => {
       thumbnailUrl = publicData.publicUrl;
     }
 
-    const record = {
-      item_type: itemType,
-      title: title,
-      item_date: itemDate,
-      item_url: document.getElementById("item-url").value.trim() || null,
-      item_category: document.getElementById("item-category").value || null,
-      platform: document.getElementById("item-platform").value.trim() || null,
-      content: document.getElementById("item-content").value.trim() || null,
-      thumbnail_url: thumbnailUrl,
-      music_show: document.getElementById("item-show").value.trim() || null,
-      member_names: document.getElementById("item-members").value.trim() || null,
-      keywords: document.getElementById("item-keywords").value.trim() || null,
-      extra_info: document.getElementById("item-extra").value.trim() || null,
-      storage_path: storagePath
-    };
-
-    const { error } = await supabaseClient
-      .from("archive_items")
-      .insert(record);
-
-    if (error) throw error;
-
     alert("기록이 저장됐어요! 🧡");
 
   } catch (error) {
@@ -1410,6 +1499,68 @@ async function loadPhotoRecords() {
 document.getElementById("photo-sort").addEventListener("change", loadPhotoRecords);
 
 loadPhotoRecords();
+// FANCAM RECORDS
+async function loadFancamRecords() {
+  const fancamRecords = document.getElementById("fancam-records");
+  const sortSelect = document.getElementById("fancam-sort");
+
+  fancamRecords.textContent = "영상을 불러오는 중...";
+
+  const ascending = sortSelect.value === "oldest";
+
+  const { data, error } = await supabaseClient
+    .from("archive_items")
+    .select("*")
+    .eq("item_type", "FANCAM")
+    .eq("is_deleted", false)
+    .order("item_date", { ascending: ascending });
+
+  if (error) {
+    fancamRecords.textContent = "영상을 불러오지 못했어요.";
+    console.error(error);
+    return;
+  }
+
+  fancamRecords.innerHTML = "";
+
+  data.forEach((item) => {
+    const card = document.createElement("a");
+    card.className = "fancam-card";
+    card.href = item.item_url || "#";
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    if (item.thumbnail_url) {
+      const img = document.createElement("img");
+      img.src = item.thumbnail_url;
+      img.alt = item.title || "FANCAM";
+      card.appendChild(img);
+    }
+
+    const title = document.createElement("div");
+    title.className = "fancam-card-title";
+    title.textContent = item.title || "";
+    card.appendChild(title);
+
+    const date = document.createElement("div");
+    date.className = "fancam-card-date";
+    date.textContent = item.item_date || "";
+    card.appendChild(date);
+
+    if (item.music_show) {
+      const show = document.createElement("span");
+      show.className = "fancam-show-tag";
+      show.textContent = item.music_show;
+      card.appendChild(show);
+    }
+
+    fancamRecords.appendChild(card);
+  });
+}
+
+document.getElementById("fancam-sort").addEventListener("change", loadFancamRecords);
+
+loadFancamRecords();
   const today = new Date();
   document.getElementById("today").textContent =
     today.getFullYear() + "." +
@@ -1427,6 +1578,7 @@ loadPhotoRecords();
     const homePage = document.getElementById("home-page");
 const datePage = document.getElementById("date-page");
 const photoPage = document.getElementById("photo-page");
+const fancamPage = document.getElementById("fancam-page");
 const adminPage = document.getElementById("admin-page");
 const homeStats = document.getElementById("home-stats");
 
@@ -1443,6 +1595,14 @@ if (button.dataset.page === "home") {
   homePage.style.display = "none";
   datePage.style.display = "block";
   photoPage.style.display = "none";
+
+} else if (button.dataset.page === "fancam") {
+  homeStats.style.display = "none";
+  homePage.style.display = "none";
+  datePage.style.display = "none";
+  photoPage.style.display = "none";
+  fancamPage.style.display = "block";
+  loadFancamRecords();
 
 } else if (button.dataset.page === "photo") {
   homeStats.style.display = "none";
@@ -1474,6 +1634,18 @@ document.getElementById("back-home").addEventListener("click", () => {
 document.getElementById("back-photo").addEventListener("click", () => {
   document.getElementById("home-page").style.display = "block";
   document.getElementById("photo-page").style.display = "none";
+  document.getElementById("home-stats").style.display = "flex";
+
+  document.querySelectorAll(".menu button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  document.querySelector('.menu button[data-page="home"]').classList.add("active");
+});
+
+document.getElementById("back-fancam").addEventListener("click", () => {
+  document.getElementById("home-page").style.display = "block";
+  document.getElementById("fancam-page").style.display = "none";
   document.getElementById("home-stats").style.display = "flex";
 
   document.querySelectorAll(".menu button").forEach(item => {
