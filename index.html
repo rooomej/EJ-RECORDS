@@ -698,6 +698,10 @@
   color: #a49a91;
   font-size: 13px;
 }
+#fancam-song-field {
+  display: none !important;
+}
+
   </style>
 </head>
 
@@ -1082,19 +1086,34 @@ function updateRecordFields(type) {
   ];
 
   photoFields.forEach((id) => {
-  document.getElementById(id).style.display =
-    type === "PHOTO" ? "none" : "";
-});
+    document.getElementById(id).style.display =
+      type === "PHOTO" ? "none" : "";
+  });
+  const thumbnailLabel = document.querySelector(
+  "#thumbnail-field > label"
+);
 
-// FANCAM 전용 입력칸
-document.getElementById("fancam-song-field").style.display =
-  type === "FANCAM" ? "block" : "none";
-
-document.getElementById("fancam-show-field").style.display =
-  type === "FANCAM" ? "block" : "none";
-
-document.getElementById("members-field").style.display =
+thumbnailLabel.style.display =
   type === "FANCAM" ? "none" : "";
+
+document.getElementById("item-thumbnail").style.display =
+  type === "FANCAM" ? "none" : "";
+
+  // FANCAM 전용 입력칸
+  document.getElementById("fancam-song-field").style.display = "none";
+
+  document.getElementById("fancam-show-field").style.display =
+    type === "FANCAM" ? "block" : "none";
+
+  document.getElementById("members-field").style.display =
+    type === "FANCAM" ? "none" : "";
+
+  if (type === "FANCAM") {
+["category-field", "platform-field", "content-field", "extra-field", "photo-field"]
+      .forEach((id) => {
+        document.getElementById(id).style.display = "none";
+      });
+  }
 }
 
 recordTypeButtons.forEach((button) => {
@@ -1307,7 +1326,6 @@ document.getElementById("save-record").addEventListener("click", async () => {
       platform: document.getElementById("item-platform").value.trim() || null,
       content: document.getElementById("item-content").value.trim() || null,
       thumbnail_url: thumbnailUrl,
-      song_title: document.getElementById("item-song").value.trim() || null,
       music_show: document.getElementById("item-show").value.trim() || null,
       member_names: document.getElementById("item-members").value.trim() || null,
       keywords: document.getElementById("item-keywords").value.trim() || null,
