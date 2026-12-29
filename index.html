@@ -754,11 +754,15 @@
 
 .fancam-card {
   min-width: 0;
-  padding: 7px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
   border: 1px solid #ebc49e;
   border-radius: 8px;
   background: #ffffff;
   text-decoration: none;
+  overflow: hidden;
 }
 
 .fancam-card img {
@@ -766,31 +770,44 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
 }
 
 .fancam-card-title {
-  margin-top: 7px;
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 0 0 8px;
   color: #40352d;
   font-size: 12px;
   font-weight: 600;
 }
 
 .fancam-card-date {
-  margin-top: 4px;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 0;
+  padding: 4px 8px 9px;
   color: #999999;
   font-size: 10px;
 }
 
 .fancam-show-tag {
-  display: inline-block;
-  margin-top: 7px;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+  margin: 7px 8px 0 4px;
   padding: 3px 7px;
   border: 1px solid #f0a04d;
   border-radius: 20px;
   background: #ffffff;
   color: #e77d1b;
   font-size: 10px;
+  white-space: nowrap;
 }
   </style>
 </head>
@@ -1565,41 +1582,40 @@ async function loadFancamRecords() {
 
   fancamRecords.innerHTML = "";
 
-  data.forEach((item) => {
-    const card = document.createElement("a");
-    card.className = "fancam-card";
-    card.href = item.item_url || "#";
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
+data.forEach((item) => {
+  const card = document.createElement("a");
+  card.className = "fancam-card";
+  card.href = item.item_url || "#";
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
 
-    if (item.thumbnail_url) {
-      const img = document.createElement("img");
-      img.src = item.thumbnail_url;
-      img.alt = item.title || "FANCAM";
-      card.appendChild(img);
-    }
+  if (item.thumbnail_url) {
+    const img = document.createElement("img");
+    img.src = item.thumbnail_url;
+    img.alt = item.title || "FANCAM";
+    card.appendChild(img);
+  }
 
-    const title = document.createElement("div");
-    title.className = "fancam-card-title";
-    title.textContent = item.title || "";
-    card.appendChild(title);
+  const title = document.createElement("div");
+  title.className = "fancam-card-title";
+  title.textContent = item.title || "";
+  card.appendChild(title);
 
-    const date = document.createElement("div");
-    date.className = "fancam-card-date";
-    date.textContent = item.item_date || "";
-    card.appendChild(date);
+  if (item.music_show) {
+    const show = document.createElement("span");
+    show.className = "fancam-show-tag";
+    show.textContent = item.music_show;
+    card.appendChild(show);
+  }
 
-    if (item.music_show) {
-      const show = document.createElement("span");
-      show.className = "fancam-show-tag";
-      show.textContent = item.music_show;
-      card.appendChild(show);
-    }
+  const date = document.createElement("div");
+  date.className = "fancam-card-date";
+  date.textContent = item.item_date || "";
+  card.appendChild(date);
 
-    fancamRecords.appendChild(card);
-  });
+  fancamRecords.appendChild(card);
+});
 }
-
 document.getElementById("fancam-sort").addEventListener("change", loadFancamRecords);
 
 loadFancamRecords();
