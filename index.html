@@ -1396,6 +1396,12 @@ document.getElementById("save-record").addEventListener("click", async () => {
     return;
   }
 
+  if (itemType === "FANCAM" &&
+      !document.getElementById("item-url").value.trim()) {
+    alert("직캠 원본 링크를 입력해 주세요!");
+    return;
+  }
+
   saveButton.disabled = true;
   saveButton.textContent = "저장 중...";
 
@@ -1433,7 +1439,41 @@ document.getElementById("save-record").addEventListener("click", async () => {
       thumbnailUrl = publicData.publicUrl;
     }
 
+    // 기록 데이터 만들기
+    const record = {
+      item_type: itemType,
+      title: title,
+      item_date: itemDate,
+      item_url: document.getElementById("item-url").value.trim() || null,
+      item_category: document.getElementById("item-category").value || null,
+      platform: document.getElementById("item-platform").value.trim() || null,
+      content: document.getElementById("item-content").value.trim() || null,
+      thumbnail_url: thumbnailUrl,
+      music_show: itemType === "FANCAM"
+        ? document.getElementById("item-show").value.trim() || null
+        : null,
+      member_names: document.getElementById("item-members").value.trim() || null,
+      keywords: document.getElementById("item-keywords").value.trim() || null,
+      extra_info: document.getElementById("item-extra").value.trim() || null,
+      storage_path: storagePath
+    };
+
+    // Supabase에 실제 저장하기
+    const { error } = await supabaseClient
+      .from("archive_items")
+      .insert(record);
+
+    if (error) throw error;
+
     alert("기록이 저장됐어요! 🧡");
+
+    if (itemType === "FANCAM") {
+      await loadFancamRecords();
+    }
+
+    if (itemType === "PHOTO") {
+      await loadPhotoRecords();
+    }
 
   } catch (error) {
     if (uploadedPath) {
