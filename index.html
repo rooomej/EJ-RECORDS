@@ -686,6 +686,31 @@
   font-size: 12px;
   font-weight: 600;
 }
+.photo-card-members {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.photo-member-tag {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 5px;
+  border: 1px solid #f0c99f;
+  border-radius: 20px;
+  color: #e77d1b;
+  background: #ffffff;
+  font-size: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+}
 
 .photo-card-date {
   margin-top: 4px;
@@ -1038,6 +1063,26 @@
     <img id="photo-preview" style="width:100%; max-width:300px; border-radius:10px; margin-top:10px;">
   </div>
 </div>
+<!-- INSTAGRAM 사진 업로드 -->
+<div id="instagram-photo-field" style="display:none;">
+  <label>사진 업로드 (INSTAGRAM)</label>
+  <input
+    id="instagram-photos"
+    type="file"
+    accept="image/*"
+    multiple
+  >
+
+  <div
+    id="instagram-photo-preview-box"
+    style="display:none; margin-top:10px;"
+  >
+    <div
+      id="instagram-photo-preview"
+      style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;"
+    ></div>
+  </div>
+</div>
  <div id="members-field">
   <label>멤버</label>
 
@@ -1053,6 +1098,7 @@
     <button type="button" data-member="하루아">하루아</button>
     <button type="button" data-member="타키">타키</button>
     <button type="button" data-member="마키">마키</button>
+    <button type="button" data-member="&TEAM">&TEAM</button>
   </div>
 </div>
 
@@ -1213,33 +1259,56 @@ function updateRecordFields(type) {
     document.getElementById(id).style.display =
       type === "PHOTO" ? "none" : "";
   });
+
   const thumbnailLabel = document.querySelector(
-  "#thumbnail-field > label"
-);
+    "#thumbnail-field > label"
+  );
 
-thumbnailLabel.style.display =
-  type === "FANCAM" ? "none" : "";
+  thumbnailLabel.style.display =
+    type === "FANCAM" ? "none" : "";
 
-document.getElementById("item-thumbnail").style.display =
-  type === "FANCAM" ? "none" : "";
+  document.getElementById("item-thumbnail").style.display =
+    type === "FANCAM" ? "none" : "";
 
-document.getElementById("photo-field").style.display =
-  type === "PHOTO" ? "block" : "none";
+  document.getElementById("photo-field").style.display =
+    type === "PHOTO" ? "block" : "none";
+
+document.getElementById("instagram-photo-field").style.display =
+  type === "INSTAGRAM" ? "block" : "none";
   
-    // FANCAM 전용 입력칸
+  // FANCAM 전용 항목
   document.getElementById("fancam-song-field").style.display = "none";
 
   document.getElementById("fancam-show-field").style.display =
     type === "FANCAM" ? "block" : "none";
 
+  // 멤버 선택
   document.getElementById("members-field").style.display =
-    type === "FANCAM" ? "none" : "";
+  type === "FANCAM" ? "none" : "";
 
+  // FANCAM 전용 숨김 항목
   if (type === "FANCAM") {
-["category-field", "platform-field", "content-field", "extra-field", "photo-field"]
-      .forEach((id) => {
-        document.getElementById(id).style.display = "none";
-      });
+    [
+      "category-field",
+      "platform-field",
+      "content-field",
+      "extra-field",
+      "photo-field"
+    ].forEach((id) => {
+      document.getElementById(id).style.display = "none";
+    });
+  }
+
+  // INSTAGRAM 전용 항목
+  if (type === "INSTAGRAM") {
+    [
+      "platform-field",
+      "content-field",
+      "extra-field",
+      "photo-field"
+    ].forEach((id) => {
+      document.getElementById(id).style.display = "none";
+    });
   }
 }
 
@@ -1306,7 +1375,28 @@ const itemMembersInput = document.getElementById("item-members");
 
 memberButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    button.classList.toggle("active");
+    const selectedMember = button.dataset.member;
+
+    if (selectedMember === "&TEAM") {
+      // &TEAM 선택 시 다른 멤버 해제
+      memberButtons.forEach((btn) => {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+    } else {
+      // 개별 멤버 선택 시 &TEAM 해제
+      const teamButton = document.querySelector(
+        '#member-buttons button[data-member="&TEAM"]'
+      );
+
+      if (teamButton) {
+        teamButton.classList.remove("active");
+      }
+
+      button.classList.toggle("active");
+    }
 
     const selectedMembers = Array.from(
       document.querySelectorAll("#member-buttons button.active")
@@ -1372,6 +1462,39 @@ fancamUrlInput.addEventListener("input", () => {
 document.getElementById("item-thumbnail").value = fancamPreview.src;
   fancamPreviewBox.style.display = "block";
 });
+// INSTAGRAM MULTI PHOTO PREVIEW
+const instagramPhotosInput =
+  document.getElementById("instagram-photos");
+
+const instagramPreviewBox =
+  document.getElementById("instagram-photo-preview-box");
+
+const instagramPreview =
+  document.getElementById("instagram-photo-preview");
+
+instagramPhotosInput.addEventListener("change", () => {
+  instagramPreview.innerHTML = "";
+
+  const files = Array.from(instagramPhotosInput.files);
+
+  if (files.length === 0) {
+    instagramPreviewBox.style.display = "none";
+    return;
+  }
+
+  files.forEach((file) => {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.style.width = "100%";
+    img.style.aspectRatio = "1 / 1";
+    img.style.objectFit = "cover";
+    img.style.borderRadius = "8px";
+
+    instagramPreview.appendChild(img);
+  });
+
+  instagramPreviewBox.style.display = "block";
+});
 
 updatePhotoUpload();
 </script>
@@ -1393,6 +1516,7 @@ updatePhotoUpload();
 
   testConnection();
 
+
 // SAVE RECORD + PHOTO UPLOAD
 document.getElementById("save-record").addEventListener("click", async () => {
   const saveButton = document.getElementById("save-record");
@@ -1402,27 +1526,43 @@ document.getElementById("save-record").addEventListener("click", async () => {
   const itemDate = document.getElementById("item-date").value;
   const photoFile = photoInput.files[0];
 
+  const instagramFiles = Array.from(
+    document.getElementById("instagram-photos").files
+  );
+
+  const itemUrl = document.getElementById("item-url").value.trim();
+
   if (!title || !itemDate) {
     alert("제목과 날짜를 입력해 주세요! 🧡");
     return;
   }
 
-  if (itemType === "FANCAM" &&
-      !document.getElementById("item-url").value.trim()) {
+  if (itemType === "FANCAM" && !itemUrl) {
     alert("직캠 원본 링크를 입력해 주세요!");
+    return;
+  }
+
+  if (itemType === "INSTAGRAM" && !itemUrl) {
+    alert("인스타그램 원본 링크를 입력해 주세요!");
+    return;
+  }
+
+  if (itemType === "INSTAGRAM" && instagramFiles.length === 0) {
+    alert("인스타그램 사진을 한 장 이상 선택해 주세요!");
     return;
   }
 
   saveButton.disabled = true;
   saveButton.textContent = "저장 중...";
 
-  let uploadedPath = null;
+  const uploadedPaths = [];
 
   try {
     let thumbnailUrl =
       document.getElementById("item-thumbnail").value.trim() || null;
 
     let storagePath = null;
+    let imageUrls = [];
 
     // PHOTO 파일 업로드
     if (itemType === "PHOTO" && photoFile) {
@@ -1439,7 +1579,7 @@ document.getElementById("save-record").addEventListener("click", async () => {
 
       if (uploadError) throw uploadError;
 
-      uploadedPath = filePath;
+      uploadedPaths.push(filePath);
       storagePath = filePath;
 
       const { data: publicData } = supabaseClient
@@ -1450,16 +1590,49 @@ document.getElementById("save-record").addEventListener("click", async () => {
       thumbnailUrl = publicData.publicUrl;
     }
 
+    // INSTAGRAM 여러 장 사진 업로드
+    if (itemType === "INSTAGRAM") {
+      for (const file of instagramFiles) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const filePath = Date.now() + "-" +
+          Math.random().toString(36).slice(2, 8) + "-" + safeName;
+
+        const { error: uploadError } = await supabaseClient
+          .storage
+          .from("ej-photos")
+          .upload(filePath, file, {
+            cacheControl: "3600",
+            upsert: false
+          });
+
+        if (uploadError) throw uploadError;
+
+        uploadedPaths.push(filePath);
+
+        const { data: publicData } = supabaseClient
+          .storage
+          .from("ej-photos")
+          .getPublicUrl(filePath);
+
+        imageUrls.push(publicData.publicUrl);
+      }
+
+      // 첫 번째 사진을 대표 이미지로 사용
+      thumbnailUrl = imageUrls[0];
+      storagePath = uploadedPaths[0];
+    }
+
     // 기록 데이터 만들기
     const record = {
       item_type: itemType,
       title: title,
       item_date: itemDate,
-      item_url: document.getElementById("item-url").value.trim() || null,
+      item_url: itemUrl || null,
       item_category: document.getElementById("item-category").value || null,
       platform: document.getElementById("item-platform").value.trim() || null,
       content: document.getElementById("item-content").value.trim() || null,
       thumbnail_url: thumbnailUrl,
+      image_urls: itemType === "INSTAGRAM" ? imageUrls : null,
       music_show: itemType === "FANCAM"
         ? document.getElementById("item-show").value.trim() || null
         : null,
@@ -1469,7 +1642,7 @@ document.getElementById("save-record").addEventListener("click", async () => {
       storage_path: storagePath
     };
 
-    // Supabase에 실제 저장하기
+    // Supabase에 저장
     const { error } = await supabaseClient
       .from("archive_items")
       .insert(record);
@@ -1487,10 +1660,10 @@ document.getElementById("save-record").addEventListener("click", async () => {
     }
 
   } catch (error) {
-    if (uploadedPath) {
+    if (uploadedPaths.length > 0) {
       await supabaseClient.storage
         .from("ej-photos")
-        .remove([uploadedPath]);
+        .remove(uploadedPaths);
     }
 
     alert("저장 실패: " + error.message);
@@ -1500,6 +1673,7 @@ document.getElementById("save-record").addEventListener("click", async () => {
     saveButton.textContent = "기록 등록하기 ♡";
   }
 });
+
 // LOAD PHOTO RECORDS
 async function loadPhotoRecords() {
   const photoRecords = document.getElementById("photo-records");
@@ -1525,28 +1699,62 @@ async function loadPhotoRecords() {
   photoRecords.innerHTML = "";
 
   data.forEach((item) => {
-    const card = document.createElement("div");
-    card.className = "photo-card";
+  const card = document.createElement("div");
+  card.className = "photo-card";
 
-    if (item.thumbnail_url) {
-      const img = document.createElement("img");
-      img.src = item.thumbnail_url;
-      img.alt = item.title || "PHOTO";
-      card.appendChild(img);
-    }
+  if (item.thumbnail_url) {
+    const img = document.createElement("img");
+    img.src = item.thumbnail_url;
+    img.alt = item.title || "PHOTO";
+    card.appendChild(img);
+  }
 
-    const title = document.createElement("div");
-    title.className = "photo-card-title";
-    title.textContent = item.title || "";
+  const title = document.createElement("div");
+  title.className = "photo-card-title";
+  title.textContent = item.title || "";
 
-    const date = document.createElement("div");
-    date.className = "photo-card-date";
-    date.textContent = item.item_date || "";
+  // 멤버 표시
+  const memberBox = document.createElement("div");
+  memberBox.className = "photo-card-members";
 
-    card.appendChild(title);
-    card.appendChild(date);
-    photoRecords.appendChild(card);
+  const members = (item.member_names || "")
+    .split(",")
+    .map(name => name.trim())
+    .filter(Boolean);
+
+  let displayMembers = [];
+
+  if (members.includes("&TEAM") || members.length === 9) {
+    displayMembers = ["&TEAM"];
+  } else if (members.length > 3) {
+    displayMembers = [
+      ...members.slice(0, 3),
+      `외 ${members.length - 3}명`
+    ];
+  } else {
+    displayMembers = members;
+  }
+
+  displayMembers.forEach(name => {
+    const tag = document.createElement("span");
+    tag.className = "photo-member-tag";
+    tag.textContent = name;
+    memberBox.appendChild(tag);
   });
+
+  const date = document.createElement("div");
+  date.className = "photo-card-date";
+  date.textContent = item.item_date || "";
+
+  card.appendChild(title);
+
+  if (displayMembers.length > 0) {
+    card.appendChild(memberBox);
+  }
+
+  card.appendChild(date);
+  photoRecords.appendChild(card);
+});
 }
 
 document.getElementById("photo-sort").addEventListener("change", loadPhotoRecords);
