@@ -1041,9 +1041,37 @@
   <label>썸네일 주소</label>
   <input id="item-thumbnail" type="url" placeholder="이미지 주소">
 
+  <!-- FANCAM 미리보기 -->
   <div id="fancam-preview-box" style="display:none; margin-top:10px;">
     <img id="fancam-preview"
       style="width:100%; border-radius:10px; display:block;">
+  </div>
+
+  <!-- INSTAGRAM 미리보기 -->
+  <div id="instagram-preview-box" style="display:none; margin-top:10px;">
+    <div style="
+      width:100%;
+      min-height:180px;
+      border:1px dashed #f28c28;
+      border-radius:10px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      color:#e77d1b;
+      background:#fffaf5;
+      padding:20px;
+      text-align:center;
+    ">
+      <span style="font-size:28px;">📷</span>
+      <span style="font-size:13px; font-weight:600;">
+        INSTAGRAM THUMBNAIL
+      </span>
+      <span style="font-size:11px; color:#a28d7b;">
+        원본 링크의 사진이 여기에 표시돼요
+      </span>
+    </div>
   </div>
 </div>
 <div id="fancam-song-field">
@@ -1246,23 +1274,35 @@ function updateRecordFields(type) {
   );
 
   thumbnailLabel.style.display =
-    type === "FANCAM" ? "none" : "";
+    type === "FANCAM" || type === "INSTAGRAM" ? "none" : "";
 
   document.getElementById("item-thumbnail").style.display =
-    type === "FANCAM" ? "none" : "";
+    type === "FANCAM" || type === "INSTAGRAM" ? "none" : "";
 
+  // PHOTO 업로드
   document.getElementById("photo-field").style.display =
     type === "PHOTO" ? "block" : "none";
-  
+
   // FANCAM 전용 항목
   document.getElementById("fancam-song-field").style.display = "none";
 
   document.getElementById("fancam-show-field").style.display =
     type === "FANCAM" ? "block" : "none";
 
+  // FANCAM 미리보기
+  document.getElementById("fancam-preview-box").style.display =
+    type === "FANCAM" &&
+    document.getElementById("fancam-preview").src
+      ? "block"
+      : "none";
+
+  // INSTAGRAM 미리보기
+  document.getElementById("instagram-preview-box").style.display =
+    type === "INSTAGRAM" ? "block" : "none";
+
   // 멤버 선택
   document.getElementById("members-field").style.display =
-  type === "FANCAM" ? "none" : "";
+    type === "FANCAM" ? "none" : "";
 
   // FANCAM 전용 숨김 항목
   if (type === "FANCAM") {
@@ -1289,7 +1329,6 @@ function updateRecordFields(type) {
     });
   }
 }
-
 recordTypeButtons.forEach((button) => {
   button.addEventListener("click", () => {
     recordTypeButtons.forEach((btn) => {
